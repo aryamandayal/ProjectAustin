@@ -99,8 +99,8 @@ Initial tuning targets from GDD:
 
 Minimum success test:
 
-- [ ] A tennis ball, food smell, or animal trigger can make Tina pull.
-- [ ] The player can mash Space to regain control.
+- [x] A tennis ball, food smell, or animal trigger can make Tina pull.
+- [x] The player can mash Space to regain control.
 - [ ] Failing the mash visibly lets Tina win the pull.
 
 ## 5. Stage 4 - Stamina System
@@ -423,6 +423,6 @@ Recommended cutscene style from GDD:
 - [x] Implement basic Tina follow.
 - [x] Draw a simple leash line.
 - [x] Add a debug excitement meter.
-- [ ] Add one test pull trigger on the plane.
+- [x] Add one test pull trigger on the plane.
 - [ ] Add one test poop trigger/debug button.
 - [ ] Add a temporary HUD for stamina, excitement, and objective text.
