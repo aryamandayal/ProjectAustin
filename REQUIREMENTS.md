@@ -37,11 +37,12 @@ Purpose: make the player feel stable before attaching Tina.
 - [x] Rigidbody player movement.
 - [x] Mouse look.
 - [x] Jump.
-- [ ] Add sprint with stamina drain.
+- [x] Prevent double/triple jumps before landing.
+- [x] Add sprint with stamina drain.
 - [ ] Add slow walk.
 - [ ] Add crouch or reach-lower interaction pose for pickup/petting.
 - [ ] Add input actions for keyboard/mouse using the Unity Input System.
-- [ ] Add basic UI for stamina.
+- [x] Add basic UI for stamina.
 - [ ] Add pause/menu input.
 - [ ] Add sensitivity, invert Y, and FOV settings.
 
@@ -55,37 +56,37 @@ Implementation notes:
 
 Purpose: prove that walking a dog is the actual game, not just first-person movement.
 
-- [ ] Create a placeholder Tina GameObject.
-- [ ] Add simple dog follow behavior.
+- [x] Create a placeholder Tina GameObject.
+- [x] Add simple dog follow behavior.
 - [ ] Add idle/walk/run states.
-- [ ] Add leash anchor on player hand/camera area.
-- [ ] Draw a visible leash between player and Tina.
-- [ ] Add leash max distance.
-- [ ] Add Tina speed limits so she can lag, follow, or pull.
+- [x] Add leash anchor on player hand/camera area.
+- [x] Draw a visible leash between player and Tina.
+- [x] Add leash max distance.
+- [x] Add Tina speed limits so she can lag, follow, or pull.
 - [ ] Add basic Tina audio hooks: pant, bark, huff, whine.
 - [ ] Add debug UI for Tina state.
 
 Minimum success test:
 
-- [ ] Player can walk around a plane with Tina following on a visible leash.
-- [ ] Tina does not clip constantly through the player.
-- [ ] Tina does not jitter heavily when close to the player.
+- [x] Player can walk around a plane with Tina following on a visible leash.
+- [x] Tina does not clip constantly through the player.
+- [x] Tina does not jitter heavily when close to the player.
 
 ## 4. Stage 3 - Leash And Pull System
 
 Purpose: implement the main tension mechanic.
 
-- [ ] Create Tina excitement meter.
-- [ ] Add passive excitement accumulation while walking.
-- [ ] Add excitement ranges: calm, alert, restless, highly stimulated.
-- [ ] Add pull triggers from world objects.
-- [ ] Add pull states: light, medium, heavy, spike.
-- [ ] Add mash-to-counter mechanic.
-- [ ] Add pull timer.
+- [x] Create Tina excitement meter.
+- [x] Add passive excitement accumulation while walking.
+- [x] Add excitement ranges: calm, alert, restless, highly stimulated.
+- [x] Add pull triggers from world objects.
+- [x] Add pull states: light, medium, heavy, spike.
+- [x] Add mash-to-counter mechanic.
+- [x] Add pull timer.
 - [ ] Drag player toward Tina's pull direction during active pull.
-- [ ] Resolve successful pull resistance.
-- [ ] Resolve failed pull.
-- [ ] Track consecutive pull failures.
+- [x] Resolve successful pull resistance.
+- [x] Resolve failed pull.
+- [x] Track consecutive pull failures.
 - [ ] Add leash break fail condition.
 - [ ] Add debug controls for forcing pull events.
 
@@ -106,13 +107,14 @@ Minimum success test:
 
 Purpose: make the human walker limited and location-sensitive.
 
-- [ ] Add max stamina.
-- [ ] Drain stamina while sprinting.
-- [ ] Recover stamina while walking.
-- [ ] Recover faster while standing still.
+- [x] Add max stamina.
+- [x] Drain stamina while sprinting.
+- [x] Recover stamina while walking.
+- [x] Recover faster while standing still.
 - [ ] Add bench/rest interaction.
-- [ ] Prevent sprint below lockout threshold.
-- [ ] Add forced slow-walk at zero stamina.
+- [x] Prevent sprint below lockout threshold.
+- [x] Add forced slow-walk at zero stamina.
+- [x] Add exhausted recovery delay before stamina regenerates.
 - [ ] Support location modifiers, such as hot sand and snowshoe drain.
 
 Initial tuning targets from GDD:
@@ -416,12 +418,11 @@ Recommended cutscene style from GDD:
 ## 17. Immediate Next Tasks
 
 - [ ] Create a dedicated prototype scene.
-- [ ] Add sprint and stamina to the current player controller.
-- [ ] Create placeholder Tina capsule/model.
-- [ ] Implement basic Tina follow.
-- [ ] Draw a simple leash line.
-- [ ] Add a debug excitement meter.
+- [x] Add sprint and stamina to the current player controller.
+- [x] Create placeholder Tina capsule/model.
+- [x] Implement basic Tina follow.
+- [x] Draw a simple leash line.
+- [x] Add a debug excitement meter.
 - [ ] Add one test pull trigger on the plane.
 - [ ] Add one test poop trigger/debug button.
 - [ ] Add a temporary HUD for stamina, excitement, and objective text.
-
