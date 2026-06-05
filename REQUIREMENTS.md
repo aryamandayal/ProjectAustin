@@ -83,11 +83,11 @@ Purpose: implement the main tension mechanic.
 - [x] Add pull states: light, medium, heavy, spike.
 - [x] Add mash-to-counter mechanic.
 - [x] Add pull timer.
-- [ ] Drag player toward Tina's pull direction during active pull.
+- [x] Drag player toward Tina's pull direction during active pull.
 - [x] Resolve successful pull resistance.
 - [x] Resolve failed pull.
 - [x] Track consecutive pull failures.
-- [ ] Add leash break fail condition.
+- [x] Add leash break fail condition.
 - [ ] Add debug controls for forcing pull events.
 
 Initial tuning targets from GDD:
@@ -101,7 +101,7 @@ Minimum success test:
 
 - [x] A tennis ball, food smell, or animal trigger can make Tina pull.
 - [x] The player can mash Space to regain control.
-- [ ] Failing the mash visibly lets Tina win the pull.
+- [x] Failing the mash visibly lets Tina win the pull.
 
 ## 5. Stage 4 - Stamina System
 

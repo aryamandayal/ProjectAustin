@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed = 6f;
     [SerializeField] private float sprintSpeed = 9f;
     [SerializeField] private float jumpForce = 5f;
+    [SerializeField] private float playerControlDuringPull = 0.45f;
 
     [Header("Stamina")]
     [SerializeField] private float maxStamina = 100f;
@@ -94,6 +95,16 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (IsWalkFailed())
+        {
+            moveInput = Vector2.zero;
+            wantsToSprint = false;
+            isSprinting = false;
+            jumpQueued = false;
+            UpdateMouseLook();
+            return;
+        }
+
         ReadMoveInput();
         ReadSprintInput();
         ReadJumpInput();
@@ -103,6 +114,12 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (IsWalkFailed())
+        {
+            StopHorizontalMovement();
+            return;
+        }
+
         MoveWithRigidbody();
         TryJump();
     }
@@ -227,6 +244,14 @@ public class PlayerController : MonoBehaviour
         }
 
         Vector3 targetHorizontalVelocity = (forward * moveInput.y + right * moveInput.x) * currentMoveSpeed;
+
+        if (tinaFollowController != null && tinaFollowController.IsPullActive)
+        {
+            float pullDrag = Mathf.Clamp01(tinaFollowController.ActivePlayerDragMultiplier);
+            Vector3 pullVelocity = tinaFollowController.ActivePullDirection * currentMoveSpeed * pullDrag;
+            targetHorizontalVelocity = targetHorizontalVelocity * playerControlDuringPull + pullVelocity;
+        }
+
         Vector3 currentVelocity = rb.linearVelocity;
 
         rb.linearVelocity = new Vector3(targetHorizontalVelocity.x, currentVelocity.y, targetHorizontalVelocity.z);
@@ -266,6 +291,18 @@ public class PlayerController : MonoBehaviour
         }
 
         return IsGrounded();
+    }
+
+    private bool IsWalkFailed()
+    {
+        return tinaFollowController != null && tinaFollowController.WalkFailed;
+    }
+
+    private void StopHorizontalMovement()
+    {
+        Vector3 currentVelocity = rb.linearVelocity;
+        rb.linearVelocity = new Vector3(0f, currentVelocity.y, 0f);
+        currentHorizontalSpeed = 0f;
     }
 
     private bool IsGrounded()
