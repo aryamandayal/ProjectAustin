@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     [Header("References")]
     [SerializeField] private Camera playerCamera;
     [SerializeField] private TinaFollowController tinaFollowController;
+    [SerializeField] private TinaPoopController tinaPoopController;
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 6f;
@@ -38,6 +39,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpCooldown = 0.2f;
     [SerializeField] private float groundedVerticalVelocityTolerance = 0.1f;
 
+    [Header("Interaction")]
+    [SerializeField] private float poopPickupDistance = 2f;
+    [SerializeField] private LayerMask poopPickupMask = ~0;
+
     private Rigidbody rb;
     private CapsuleCollider capsuleCollider;
     private Vector2 moveInput;
@@ -52,6 +57,7 @@ public class PlayerController : MonoBehaviour
     private float exhaustedRecoveryTimer;
     private float lastJumpTime = -999f;
     private readonly Collider[] groundCheckHits = new Collider[8];
+    private readonly Collider[] poopPickupHits = new Collider[8];
 
     private void Awake()
     {
@@ -75,6 +81,11 @@ public class PlayerController : MonoBehaviour
         if (tinaFollowController == null)
         {
             tinaFollowController = FindAnyObjectByType<TinaFollowController>();
+        }
+
+        if (tinaPoopController == null)
+        {
+            tinaPoopController = FindAnyObjectByType<TinaPoopController>();
         }
 
         currentStamina = maxStamina;
@@ -108,6 +119,7 @@ public class PlayerController : MonoBehaviour
         ReadMoveInput();
         ReadSprintInput();
         ReadJumpInput();
+        ReadInteractionInput();
         UpdateStamina();
         UpdateMouseLook();
     }
@@ -174,6 +186,14 @@ public class PlayerController : MonoBehaviour
     {
         wantsToSprint = Keyboard.current != null
             && (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed);
+    }
+
+    private void ReadInteractionInput()
+    {
+        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            TryPickupNearbyPoop();
+        }
     }
 
     private void UpdateStamina()
@@ -303,6 +323,50 @@ public class PlayerController : MonoBehaviour
         Vector3 currentVelocity = rb.linearVelocity;
         rb.linearVelocity = new Vector3(0f, currentVelocity.y, 0f);
         currentHorizontalSpeed = 0f;
+    }
+
+    private void TryPickupNearbyPoop()
+    {
+        int hitCount = Physics.OverlapSphereNonAlloc(
+            transform.position,
+            poopPickupDistance,
+            poopPickupHits,
+            poopPickupMask,
+            QueryTriggerInteraction.Collide
+        );
+
+        PoopPickup closestPickup = null;
+        float closestDistanceSqr = float.MaxValue;
+
+        for (int i = 0; i < hitCount; i++)
+        {
+            Collider hit = poopPickupHits[i];
+
+            if (hit == null)
+            {
+                continue;
+            }
+
+            PoopPickup pickup = hit.GetComponentInParent<PoopPickup>();
+
+            if (pickup == null || pickup.IsPickedUp)
+            {
+                continue;
+            }
+
+            float distanceSqr = (pickup.transform.position - transform.position).sqrMagnitude;
+
+            if (distanceSqr < closestDistanceSqr)
+            {
+                closestPickup = pickup;
+                closestDistanceSqr = distanceSqr;
+            }
+        }
+
+        if (closestPickup != null && closestPickup.TryPickUp())
+        {
+            tinaPoopController?.NotifyPoopPickedUp();
+        }
     }
 
     private bool IsGrounded()

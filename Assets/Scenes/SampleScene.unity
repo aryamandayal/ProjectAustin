@@ -702,6 +702,7 @@ GameObject:
   - component: {fileID: 570039609}
   - component: {fileID: 570039608}
   - component: {fileID: 570039610}
+  - component: {fileID: 570039611}
   m_Layer: 0
   m_Name: Tina
   m_TagString: Untagged
@@ -819,6 +820,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TinaFollowController
   followTarget: {fileID: 991906572}
   excitement: {fileID: 0}
+  poopController: {fileID: 570039611}
   followDistance: 2
   maxLeashDistance: 4
   moveSpeed: 3.5
@@ -830,6 +832,11 @@ MonoBehaviour:
   randomPullTimerBonus: 3
   pullTargetReachDistance: 0.4
   successExcitementReduction: 20
+  failureExcitementBonus: 15
+  pullResultMessageSeconds: 1.5
+  playerDragDeadZone: 0.75
+  minimumPlayerDragTension: 0.35
+  leashBreakFailureThreshold: 3
   showPullDebugUi: 1
   debugUiScale: 2
   currentState: 0
@@ -839,6 +846,9 @@ MonoBehaviour:
   pullMashProgress: 0
   pullTimerRemaining: 0
   consecutivePullFailures: 0
+  lastPullResultMessage: 
+  pullResultMessageTimer: 0
+  walkFailed: 0
 --- !u!54 &570039609
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -886,6 +896,38 @@ MonoBehaviour:
   debugUiScale: 2
   currentExcitement: 0
   currentState: 0
+--- !u!114 &570039611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570039603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19ef4b65f514f93a4f64c378ce308db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TinaPoopController
+  excitement: {fileID: 0}
+  poopSpawnPoint: {fileID: 0}
+  needsToPoop: 1
+  triggerExcitementThreshold: 70
+  prePoopChancePerSecond: 0.3
+  prePoopRitualDuration: 3.5
+  falseAlarmChance: 0.4
+  poopAnimationDuration: 2.5
+  poopSpawnBackOffset: 0.6
+  resultMessageSeconds: 2
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  showDebugUi: 1
+  debugUiScale: 2
+  currentState: 0
+  stateTimer: 0
+  stateMessage: Waiting
+  poopsSpawned: 0
+  poopsPickedUp: 0
 --- !u!1 &651988079
 GameObject:
   m_ObjectHideFlags: 0
@@ -1222,11 +1264,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f982c7a5dcb45e2a8a8f8efdb16c721, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  playerCamera: {fileID: 0}
+  playerCamera: {fileID: 330585545}
   tinaFollowController: {fileID: 570039608}
+  tinaPoopController: {fileID: 570039611}
   moveSpeed: 6
   sprintSpeed: 9
   jumpForce: 5
+  playerControlDuringPull: 0.45
   maxStamina: 100
   exhaustedMoveSpeed: 3
   sprintDrainPerSecond: 22
@@ -1246,6 +1290,10 @@ MonoBehaviour:
   groundCheckRadius: 0.2
   jumpCooldown: 0.2
   groundedVerticalVelocityTolerance: 0.1
+  poopPickupDistance: 2
+  poopPickupMask:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &1518312141
 GameObject:
   m_ObjectHideFlags: 0

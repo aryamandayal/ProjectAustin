@@ -22,6 +22,7 @@ public class TinaFollowController : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform followTarget;
     [SerializeField] private TinaExcitement excitement;
+    [SerializeField] private TinaPoopController poopController;
 
     [Header("Follow Settings")]
     [SerializeField] private float followDistance = 2f;
@@ -82,6 +83,11 @@ public class TinaFollowController : MonoBehaviour
         {
             excitement = GetComponent<TinaExcitement>();
         }
+
+        if (poopController == null)
+        {
+            poopController = GetComponent<TinaPoopController>();
+        }
     }
 
     private void Update()
@@ -100,6 +106,14 @@ public class TinaFollowController : MonoBehaviour
 
         if (walkFailed)
         {
+            StopMoving();
+            return;
+        }
+
+        if (poopController != null && poopController.IsMovementLocked)
+        {
+            isPullActive = false;
+            activePullDirection = Vector3.zero;
             StopMoving();
             return;
         }

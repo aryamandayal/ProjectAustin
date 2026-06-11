@@ -130,15 +130,15 @@ Initial tuning targets from GDD:
 
 Purpose: implement the signature objective and scoring requirement.
 
-- [ ] Add poop-needed state per walk.
-- [ ] Trigger pre-poop ritual only when excitement is high enough.
-- [ ] Add false alarm outcome.
-- [ ] Add actual poop outcome.
-- [ ] Spawn poop pickup object.
-- [ ] Add contextual pickup interaction.
-- [ ] Track all poop piles for scoring.
-- [ ] Reset Tina excitement after actual poop.
-- [ ] Add simple animation/audio placeholders for ritual and poop.
+- [x] Add poop-needed state per walk.
+- [x] Trigger pre-poop ritual only when excitement is high enough.
+- [x] Add false alarm outcome.
+- [x] Add actual poop outcome.
+- [x] Spawn poop pickup object.
+- [x] Add contextual pickup interaction.
+- [x] Track all poop piles for scoring.
+- [x] Reset Tina excitement after actual poop.
+- [x] Add simple animation/audio placeholders for ritual and poop.
 
 Initial tuning targets from GDD:
 
@@ -151,9 +151,9 @@ Initial tuning targets from GDD:
 
 Minimum success test:
 
-- [ ] Tina eventually performs a pre-poop ritual.
-- [ ] Sometimes it is a false alarm.
-- [ ] Sometimes poop is spawned and can be picked up.
+- [x] Tina eventually performs a pre-poop ritual.
+- [x] Sometimes it is a false alarm.
+- [x] Sometimes poop is spawned and can be picked up.
 - [ ] Score changes based on pickup.
 
 ## 7. Stage 6 - Distance Objective And Walk Flow
@@ -424,5 +424,5 @@ Recommended cutscene style from GDD:
 - [x] Draw a simple leash line.
 - [x] Add a debug excitement meter.
 - [x] Add one test pull trigger on the plane.
-- [ ] Add one test poop trigger/debug button.
+- [x] Add one test poop trigger/debug button.
 - [ ] Add a temporary HUD for stamina, excitement, and objective text.
